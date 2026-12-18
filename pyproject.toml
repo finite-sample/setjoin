@@ -1,7 +1,7 @@
 [project]
 name = "setjoin"
 version = "0.1.0"
-description = "Set-aware record linkage with structure-preserving joins"
+description = "Record linkage that keeps groups together: match people while keeping households or schools intact"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -23,6 +23,7 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
     "Topic :: Scientific/Engineering",
     "Typing :: Typed",
+    "Topic :: Scientific/Engineering :: Information Analysis",
 ]
 dependencies = [
     "numpy>=2.1.0",
@@ -39,6 +40,7 @@ Homepage = "https://github.com/finite-sample/setjoin"
 Documentation = "https://finite-sample.github.io/setjoin"
 Repository = "https://github.com/finite-sample/setjoin"
 Issues = "https://github.com/finite-sample/setjoin/issues"
+Changelog = "https://github.com/finite-sample/setjoin/blob/main/CHANGELOG.md"
 
 [build-system]
 requires = ["uv_build>=0.12.5,<0.14"]
