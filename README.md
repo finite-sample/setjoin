@@ -1,4 +1,6 @@
+<!-- py-canon:title:start -->
 # setjoin: record linkage that keeps groups together
+<!-- py-canon:title:end -->
 
 [![PyPI version](https://img.shields.io/pypi/v/setjoin.svg)](https://pypi.org/project/setjoin/)
 [![Python versions](https://img.shields.io/pypi/pyversions/setjoin.svg)](https://pypi.org/project/setjoin/)
