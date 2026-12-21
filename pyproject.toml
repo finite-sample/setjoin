@@ -114,7 +114,7 @@ docs = [
 test = ["pytest>=8", "pytest-cov>=6"]
 dev = [
     { include-group = "test" },
-    "ruff>=0.14",
+    "ruff>=0.17.7",
     "pyright>=1.1.390",
     "pydoclint>=0.5",
     "pandas-stubs>=2.0",
