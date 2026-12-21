@@ -43,7 +43,7 @@ Issues = "https://github.com/finite-sample/setjoin/issues"
 Changelog = "https://github.com/finite-sample/setjoin/blob/main/CHANGELOG.md"
 
 [build-system]
-requires = ["uv_build>=0.12.5,<0.14"]
+requires = ["uv_build>=0.13.15,<0.14"]
 build-backend = "uv_build"
 
 [tool.ruff]
