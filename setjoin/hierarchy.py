@@ -2,13 +2,15 @@
 
 from collections.abc import Hashable, Mapping, Sequence
 from dataclasses import dataclass
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
-import pandas as pd
-from numpy.typing import NDArray
 
 from setjoin.types import GroupSpec
+
+if TYPE_CHECKING:
+    import pandas as pd
+    from numpy.typing import NDArray
 
 type GroupMatchMap = dict[tuple[Hashable, Hashable], list[tuple[int, int]]]
 
@@ -34,7 +36,7 @@ class HierarchySpec:
         target: pd.DataFrame,
         source_group_col: str,
         target_group_col: str,
-    ) -> "HierarchySpec":
+    ) -> HierarchySpec:
         """Create HierarchySpec from DataFrames with group columns.
 
         Args:
@@ -61,7 +63,7 @@ class HierarchySpec:
         cls,
         source_groupby: Any,
         target_groupby: Any,
-    ) -> "HierarchySpec":
+    ) -> HierarchySpec:
         """Create HierarchySpec from pandas GroupBy objects.
 
         Args:

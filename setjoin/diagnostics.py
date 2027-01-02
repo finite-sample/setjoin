@@ -1,13 +1,16 @@
 """Diagnostic metrics and report generation for match evaluation."""
 
-from collections.abc import Hashable
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import numpy as np
 import pandas as pd
 
-from setjoin.types import MatchResult, ScoreMatrix
+if TYPE_CHECKING:
+    from collections.abc import Hashable
+
+    from setjoin.types import MatchResult, ScoreMatrix
 
 
 @dataclass
@@ -248,7 +251,7 @@ class MatchReport:
             )
         return pd.DataFrame(rows)
 
-    def method_comparison(self, other: "MatchReport") -> pd.DataFrame:
+    def method_comparison(self, other: MatchReport) -> pd.DataFrame:
         """Compare this result with another method's result.
 
         Returns DataFrame showing where the methods differ.

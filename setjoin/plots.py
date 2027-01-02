@@ -9,8 +9,8 @@ if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
-from setjoin.diagnostics import MatchReport
-from setjoin.types import MatchResult, ScoreMatrix
+    from setjoin.diagnostics import MatchReport
+    from setjoin.types import MatchResult, ScoreMatrix
 
 
 def _get_plt() -> Any:
@@ -26,7 +26,7 @@ def _get_plt() -> Any:
         ) from None
 
 
-def _figure_and_axes(ax: "Axes | None", **kwargs: Any) -> tuple[Any, Any]:
+def _figure_and_axes(ax: Axes | None, **kwargs: Any) -> tuple[Any, Any]:
     """Return the (figure, axes) pair to draw on, creating one if ax is None."""
     if ax is None:
         return _get_plt().subplots(**kwargs)
@@ -36,10 +36,10 @@ def _figure_and_axes(ax: "Axes | None", **kwargs: Any) -> tuple[Any, Any]:
 def plot_score_heatmap(
     scores: ScoreMatrix,
     matches: list[tuple[int, int]] | None = None,
-    ax: "Axes | None" = None,
+    ax: Axes | None = None,
     cmap: str = "viridis",
     mark_matches: bool = True,
-) -> "Figure":
+) -> Figure:
     """Plot score matrix as a heatmap with optional match overlay.
 
     Args:
@@ -73,8 +73,8 @@ def plot_match_comparison(
     report2: MatchReport,
     label1: str = "Method 1",
     label2: str = "Method 2",
-    ax: "Axes | None" = None,
-) -> "Figure":
+    ax: Axes | None = None,
+) -> Figure:
     """Compare scores of matches between two methods.
 
     Args:
@@ -111,8 +111,8 @@ def plot_match_comparison(
 def plot_method_comparison_bar(
     results: dict[str, MatchResult],
     metric: str = "total_score",
-    ax: "Axes | None" = None,
-) -> "Figure":
+    ax: Axes | None = None,
+) -> Figure:
     """Bar chart comparing a metric across methods.
 
     Args:
@@ -149,8 +149,8 @@ def plot_method_comparison_bar(
 
 def plot_confidence_distribution(
     report: MatchReport,
-    ax: "Axes | None" = None,
-) -> "Figure":
+    ax: Axes | None = None,
+) -> Figure:
     """Plot distribution of match confidence (margin to second-best).
 
     Args:
@@ -184,8 +184,8 @@ def plot_accuracy_by_ambiguity(
     methods: list[str],
     ambiguity_values: list[float],
     metric: str = "record_accuracy",
-    ax: "Axes | None" = None,
-) -> "Figure":
+    ax: Axes | None = None,
+) -> Figure:
     """Plot accuracy metric vs ambiguity level for multiple methods.
 
     Args:

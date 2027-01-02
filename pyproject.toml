@@ -5,7 +5,7 @@ description = "Record linkage that keeps groups together: match people while kee
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
-requires-python = ">=3.13"
+requires-python = ">=3.14"
 authors = [{ name = "Gaurav Sood" }]
 keywords = [
     "record-linkage",
@@ -19,21 +19,21 @@ classifiers = [
     "Intended Audience :: Science/Research",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Topic :: Scientific/Engineering",
     "Typing :: Typed",
     "Topic :: Scientific/Engineering :: Information Analysis",
 ]
 dependencies = [
-    "numpy>=2.1.0",
-    "pandas>=2.2.3",
-    "scipy>=1.14.1",
+    "numpy>=2.3.2",
+    "pandas>=2.3.3",
+    "scipy>=1.16.1",
     "rich>=13.0",
 ]
 
 [project.optional-dependencies]
-viz = ["matplotlib>=3.9.2"]
+viz = ["matplotlib>=3.10.5"]
 
 [project.urls]
 Homepage = "https://github.com/finite-sample/setjoin"
@@ -48,7 +48,7 @@ build-backend = "uv_build"
 
 [tool.ruff]
 line-length = 88
-target-version = "py313"
+target-version = "py314"
 
 [tool.ruff.lint]
 external = ["DOC"]
