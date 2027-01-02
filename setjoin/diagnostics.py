@@ -1,16 +1,13 @@
 """Diagnostic metrics and report generation for match evaluation."""
 
+from collections.abc import Hashable  # noqa: TC003
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import TYPE_CHECKING
 
 import numpy as np
 import pandas as pd
 
-if TYPE_CHECKING:
-    from collections.abc import Hashable
-
-    from setjoin.types import MatchResult, ScoreMatrix
+from setjoin.types import MatchResult, ScoreMatrix  # noqa: TC001
 
 
 @dataclass

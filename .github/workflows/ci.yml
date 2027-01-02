@@ -22,8 +22,6 @@ jobs:
     uses: gojiplus/py-canon/.github/workflows/reusable-ci.yml@v1
     with:
       run-lower-bounds: true
-      # requires-python is >=3.12, so the reusable default matrix's 3.11 leg
-      # cannot resolve.
       python-versions: '["3.14", "3.15"]'
       wheel-import: setjoin
       coverage-floor: 75

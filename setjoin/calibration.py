@@ -4,21 +4,16 @@ This module provides tools to ensure that linked tables match known marginal
 distributions (e.g., age distribution, treatment shares, geographic distribution).
 """
 
+from collections.abc import Hashable  # noqa: TC003
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING
 
 import numpy as np
 import pandas as pd
+from numpy.typing import NDArray  # noqa: TC002
 
+from setjoin.hierarchy import HierarchySpec  # noqa: TC001
 from setjoin.matchers import hungarian_match, structure_aware_match
-
-if TYPE_CHECKING:
-    from collections.abc import Hashable
-
-    from numpy.typing import NDArray
-
-    from setjoin.hierarchy import HierarchySpec
-    from setjoin.types import ScoreMatrix
+from setjoin.types import ScoreMatrix  # noqa: TC001
 
 
 @dataclass

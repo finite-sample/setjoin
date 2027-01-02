@@ -6,6 +6,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## Unreleased
 
+## 0.2.0 - 2027-01-02
+
+- Require Python 3.14 or later. On earlier Python versions, use 0.1.0 if compatible.
+- Minimum runtime dependencies are numpy 2.3.2, pandas 2.3.3, scipy 1.16.1, rich 13.0.
+- Correct how structured matching checks groups and computes diagnostics.
+- Score each field across both record sets in one call.
+
 ### Changed
 
 - Adopted the py-canon fleet standard: reusable CI, docs and release

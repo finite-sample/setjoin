@@ -1,6 +1,6 @@
 [project]
 name = "setjoin"
-version = "0.1.0"
+version = "0.2.0"
 description = "Record linkage that keeps groups together: match people while keeping households or schools intact"
 readme = "README.md"
 license = "MIT"

@@ -1,14 +1,12 @@
 """Type definitions and protocols for setjoin."""
 
+from collections.abc import Hashable, Sequence  # noqa: TC003
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING, Protocol, runtime_checkable
+from typing import Protocol, runtime_checkable
 
 import numpy as np
 import pandas as pd
 from numpy.typing import NDArray
-
-if TYPE_CHECKING:
-    from collections.abc import Hashable, Sequence
 
 
 @runtime_checkable
