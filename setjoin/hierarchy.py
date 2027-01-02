@@ -2,15 +2,13 @@
 
 from collections.abc import Hashable, Mapping, Sequence
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 import numpy as np
+import pandas as pd  # noqa: TC002
+from numpy.typing import NDArray  # noqa: TC002
 
 from setjoin.types import GroupSpec
-
-if TYPE_CHECKING:
-    import pandas as pd
-    from numpy.typing import NDArray
 
 type GroupMatchMap = dict[tuple[Hashable, Hashable], list[tuple[int, int]]]
 

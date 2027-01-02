@@ -4,21 +4,16 @@ This module provides tools to ensure that linked tables match known marginal
 distributions (e.g., age distribution, treatment shares, geographic distribution).
 """
 
+from collections.abc import Hashable  # noqa: TC003
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING
 
 import numpy as np
 import pandas as pd
+from numpy.typing import NDArray  # noqa: TC002
 
+from setjoin.hierarchy import HierarchySpec  # noqa: TC001
 from setjoin.matchers import hungarian_match, structure_aware_match
-
-if TYPE_CHECKING:
-    from collections.abc import Hashable
-
-    from numpy.typing import NDArray
-
-    from setjoin.hierarchy import HierarchySpec
-    from setjoin.types import ScoreMatrix
+from setjoin.types import ScoreMatrix  # noqa: TC001
 
 
 @dataclass
@@ -149,15 +144,21 @@ def rake_weights(
     source_indices = [m[0] for m in matches]
     matched_df = source_df.iloc[source_indices].copy()
 
+    for var, targets in calibration.margins.items():
+        if var not in matched_df.columns:
+            raise ValueError(f"Variable '{var}' not found in source DataFrame")
+        for category, target in targets.items():
+            if target == 0:
+                weights[np.asarray(matched_df[var] == category)] = 0
+    if not weights.any():
+        raise ValueError("Calibration did not reach the requested margins")
+
     iterations_completed = 0
     for iteration in range(calibration.max_iterations):
         iterations_completed = iteration + 1
         max_deviation = 0.0
 
         for var, target_dist in calibration.margins.items():
-            if var not in matched_df.columns:
-                raise ValueError(f"Variable '{var}' not found in source DataFrame")
-
             for category, target_prop in target_dist.items():
                 if target_prop <= 0:
                     continue

@@ -5,12 +5,12 @@ from typing import TYPE_CHECKING, Any, cast
 import numpy as np
 import pandas as pd
 
+from setjoin.diagnostics import MatchReport  # noqa: TC001
+from setjoin.types import MatchResult, ScoreMatrix  # noqa: TC001
+
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
-
-    from setjoin.diagnostics import MatchReport
-    from setjoin.types import MatchResult, ScoreMatrix
 
 
 def _get_plt() -> Any:

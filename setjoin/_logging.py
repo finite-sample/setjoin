@@ -1,7 +1,7 @@
 """Progress bar and logging utilities."""
 
+from collections.abc import Iterable, Iterator  # noqa: TC003
 from contextlib import contextmanager
-from typing import TYPE_CHECKING
 
 from rich.progress import (
     BarColumn,
@@ -11,9 +11,6 @@ from rich.progress import (
     TextColumn,
     TimeRemainingColumn,
 )
-
-if TYPE_CHECKING:
-    from collections.abc import Iterable, Iterator
 
 
 def get_progress() -> Progress:
