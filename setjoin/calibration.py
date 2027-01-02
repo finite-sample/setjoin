@@ -144,15 +144,21 @@ def rake_weights(
     source_indices = [m[0] for m in matches]
     matched_df = source_df.iloc[source_indices].copy()
 
+    for var, targets in calibration.margins.items():
+        if var not in matched_df.columns:
+            raise ValueError(f"Variable '{var}' not found in source DataFrame")
+        for category, target in targets.items():
+            if target == 0:
+                weights[np.asarray(matched_df[var] == category)] = 0
+    if not weights.any():
+        raise ValueError("Calibration did not reach the requested margins")
+
     iterations_completed = 0
     for iteration in range(calibration.max_iterations):
         iterations_completed = iteration + 1
         max_deviation = 0.0
 
         for var, target_dist in calibration.margins.items():
-            if var not in matched_df.columns:
-                raise ValueError(f"Variable '{var}' not found in source DataFrame")
-
             for category, target_prop in target_dist.items():
                 if target_prop <= 0:
                     continue

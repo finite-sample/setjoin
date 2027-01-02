@@ -218,3 +218,22 @@ class TestCalibrationPenalty:
 
         penalty = compute_calibration_penalty([], df, spec)
         assert penalty == float("inf")
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+def test_raking_excludes_zero_target_records(reverse: bool) -> None:
+    data = pd.DataFrame({"region": ["north"] + ["south"] * 9})
+    targets = [("north", 1.0), ("south", 0.0)]
+    if reverse:
+        targets.reverse()
+    spec = CalibrationSpec(margins={"region": dict(targets)})
+    weights, achieved, _ = rake_weights([(i, i) for i in range(10)], data, spec)
+    np.testing.assert_array_equal(weights, [10.0] + [0.0] * 9)
+    assert achieved == spec.margins
+
+
+def test_conflicting_zero_targets_raise() -> None:
+    data = pd.DataFrame({"x": [0, 1], "y": [1, 0]})
+    spec = CalibrationSpec(margins={"x": {0: 1.0, 1: 0.0}, "y": {0: 1.0, 1: 0.0}})
+    with pytest.raises(ValueError, match="did not reach"):
+        rake_weights([(0, 0), (1, 1)], data, spec)
