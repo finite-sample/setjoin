@@ -1,13 +1,15 @@
 """Configurable scoring functions for record comparison."""
 
 from collections.abc import Callable
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
-import pandas as pd
 from numpy.typing import NDArray
 
 from setjoin.types import FieldConfig, ScoreMatrix
+
+if TYPE_CHECKING:
+    import pandas as pd
 
 
 def exact_match(a: NDArray[np.object_], b: NDArray[np.object_]) -> NDArray[np.float64]:

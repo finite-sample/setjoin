@@ -4,16 +4,21 @@ This module provides tools to ensure that linked tables match known marginal
 distributions (e.g., age distribution, treatment shares, geographic distribution).
 """
 
-from collections.abc import Hashable
 from dataclasses import dataclass, field
+from typing import TYPE_CHECKING
 
 import numpy as np
 import pandas as pd
-from numpy.typing import NDArray
 
-from setjoin.hierarchy import HierarchySpec
 from setjoin.matchers import hungarian_match, structure_aware_match
-from setjoin.types import ScoreMatrix
+
+if TYPE_CHECKING:
+    from collections.abc import Hashable
+
+    from numpy.typing import NDArray
+
+    from setjoin.hierarchy import HierarchySpec
+    from setjoin.types import ScoreMatrix
 
 
 @dataclass
@@ -53,7 +58,7 @@ class CalibrationSpec:
         columns: list[str],
         tolerance: float = 0.01,
         max_iterations: int = 100,
-    ) -> "CalibrationSpec":
+    ) -> CalibrationSpec:
         """Create CalibrationSpec from actual distribution in a DataFrame.
 
         Args:
